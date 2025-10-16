@@ -1,4 +1,14 @@
 buildscript {
+    subprojects {
+    afterEvaluate { project ->
+        if (project.name.contains("react-native-usb-serialport-for-android")) {
+            project.android {
+                compileSdkVersion = rootProject.ext.compileSdkVersion
+                buildToolsVersion = rootProject.ext.buildToolsVersion
+            }
+        }
+    }
+}
     ext {
         buildToolsVersion = "36.0.0"
         minSdkVersion = 24
